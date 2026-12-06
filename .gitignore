@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Raw local source folders & loose drafts (already curated inside /public)
+/.agents/
+/design/
+/foto/
+/KUMPULAN PROJECT SISTEL-*/
+/public/references/
+/*.jpg
+/*.jpeg
+/*.png
+/*.docx
+/*.pdf

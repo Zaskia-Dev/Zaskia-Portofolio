@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#111116"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1010" cy="130" r="260" fill="#EC4899" fill-opacity="0.14"/>
+  <circle cx="180" cy="560" r="220" fill="#F472B6" fill-opacity="0.09"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="240" y1="0" x2="240" y2="675"/>
+    <line x1="480" y1="0" x2="480" y2="675"/>
+    <line x1="720" y1="0" x2="720" y2="675"/>
+    <line x1="960" y1="0" x2="960" y2="675"/>
+  </g>
+  <rect x="64" y="64" width="1072" height="547" rx="28" fill="#121218" fill-opacity="0.92" stroke="url(#acc)" stroke-width="2.5"/>
+  <rect x="108" y="114" width="440" height="38" rx="19" fill="#EC4899" fill-opacity="0.16" stroke="#EC4899" stroke-width="1.5"/>
+  <text x="128" y="139" fill="#F9A8D4" font-family="monospace" font-size="14" font-weight="700" letter-spacing="1.6">GREEN 6G &amp; MOBILE EDGE COMPUTING</text>
+  <text x="108" y="232" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="900" letter-spacing="-0.8">DRL &amp; MCDM OFFLOADING</text>
+  <text x="108" y="286" fill="#D4D4D8" font-family="sans-serif" font-size="20" font-weight="500">Antrean M/M/1 &amp; Optimasi Energi-Latensi uRLLC</text>
+  
+      <g transform="translate(840, 118)">
+        <rect x="0" y="0" width="254" height="206" rx="18" fill="#0B0B10" stroke="#EC4899" stroke-opacity="0.45" stroke-width="1.5"/>
+        <circle cx="62" cy="64" r="22" fill="#181822" stroke="#F472B6" stroke-width="2"/>
+        <text x="62" y="68" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="11" font-weight="700">IIoT</text>
+        <circle cx="192" cy="64" r="25" fill="#EC4899" fill-opacity="0.2" stroke="#EC4899" stroke-width="2"/>
+        <text x="192" y="68" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="11" font-weight="700">MEC</text>
+        <circle cx="127" cy="148" r="22" fill="#181822" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5"/>
+        <text x="127" y="152" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="11" font-weight="700">CLOUD</text>
+        <line x1="86" y1="64" x2="165" y2="64" stroke="#EC4899" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="76" y1="84" x2="112" y2="128" stroke="#F472B6" stroke-width="1.5" stroke-opacity="0.7"/>
+        <line x1="176" y1="86" x2="142" y2="128" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.4"/>
+      </g>
+    
+  <rect x="108" y="382" width="984" height="122" rx="18" fill="#09090B" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="138" y="426" fill="#F472B6" font-family="monospace" font-size="18" font-weight="700">$ python3 mcdm_6g_simulator.py --regime urllc --mode edge-mec</text>
+  <text x="138" y="472" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="700">[OK] COST OPTIMIZED: Local vs MEC  |  DELAY &lt; 4.8 ms  |  6G IIoT</text>
+  <text x="108" y="568" fill="#A1A1AA" font-family="monospace" font-size="15" letter-spacing="1.2">ZASKIA AZ ZAHRA (2404828) · S1 SISTEM TELEKOMUNIKASI · UPI</text>
+</svg>

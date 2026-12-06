@@ -1,0 +1,642 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-bg: #09090b;
+  --ink-surface: #111115;
+  --paper-bg: #ffffff;
+  --paper-warm: #f5f2eb;
+  --paper-sand: #eae5dc;
+  --paper-surface: #f4f4f5;
+  --text-light: #ffffff;
+  --text-light-muted: #a1a1aa;
+  --text-dark: #09090b;
+  --text-dark-muted: #52525b;
+  --signal-pink: #e11d74;
+  --signal-pink-bright: #ec4899;
+  --signal-pink-soft: #f472b6;
+  --cobalt-accent: #2563eb;
+  --emerald-accent: #059669;
+  --violet-accent: #7c3aed;
+  --amber-accent: #d97706;
+}
+
+html {
+  background-color: var(--ink-bg);
+  color: var(--text-light);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: var(--ink-bg);
+  color: var(--text-light);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+}
+
+/* Antislop R-39: Consistent pointer affordances on enabled interactive controls */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* Antislop R-32: High-contrast visible keyboard focus ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal-pink-bright);
+  outline-offset: 2px;
+}
+
+/* modern-web-guidance: scroll-progress-indicator (native CSS Scroll-Driven Animation) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      transform-origin: 0 50%;
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    .scroll-progress-bar {
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    display: none;
+  }
+}
+
+/* modern-web-guidance: defer-rendering-heavy-content (below-the-fold sections only) */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 900px;
+}
+
+/* modern-web-guidance: card (accessible stretched-button pattern without clickable divs) */
+.editorial-project-card:not(.deck-card):has(.editorial-card-trigger) {
+  position: relative;
+}
+
+.editorial-project-card.deck-card {
+  position: absolute;
+  inset: 0;
+}
+
+.editorial-project-card .editorial-card-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.editorial-project-card:has(.editorial-card-trigger) a,
+.editorial-project-card:has(.editorial-card-trigger) button:not(.editorial-card-trigger) {
+  position: relative;
+  z-index: 1;
+}
+
+.editorial-project-card .editorial-card-trigger:focus-visible {
+  outline: none;
+}
+
+.editorial-project-card:has(.editorial-card-trigger:focus-visible) {
+  outline: 2px solid var(--signal-pink);
+  outline-offset: 2px;
+}
+
+/* Offset for sticky navigation when jumping via hash anchors */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ============================================================================
+   PROGRESSIVE TOP VIEWPORT BLUR (mengto/skills: progressive-blur)
+   Soft 6-layer backdrop blur under the floating header
+============================================================================ */
+.progressive-top-blur {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto 0;
+  height: 92px;
+  pointer-events: none;
+}
+
+.progressive-top-blur > div,
+.progressive-top-blur::before,
+.progressive-top-blur::after {
+  position: absolute;
+  inset: 0;
+}
+
+.progressive-top-blur::before {
+  content: "";
+  z-index: 1;
+  backdrop-filter: blur(0.5px);
+  -webkit-backdrop-filter: blur(0.5px);
+  mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 18%,
+    rgba(0, 0, 0, 1) 34%,
+    rgba(0, 0, 0, 0) 50%
+  );
+  -webkit-mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 18%,
+    rgba(0, 0, 0, 1) 34%,
+    rgba(0, 0, 0, 0) 50%
+  );
+}
+
+.progressive-top-blur > div:nth-of-type(1) {
+  z-index: 2;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 20%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 1) 60%,
+    rgba(0, 0, 0, 0) 78%
+  );
+  -webkit-mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 20%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 1) 60%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+.progressive-top-blur > div:nth-of-type(2) {
+  z-index: 3;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 1) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 1) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.progressive-top-blur::after {
+  content: "";
+  z-index: 4;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask: linear-gradient(to top, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 68%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* ============================================================================
+   REVEAL HOVER EFFECT (mengto/skills: reveal-hover-effect)
+   Feathered radial CSS mask spotlight revealing pink-rim color layer
+============================================================================ */
+.reveal-hover {
+  --reveal-x: 50%;
+  --reveal-y: 50%;
+  --reveal-radius: 0px;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  contain: paint;
+}
+
+.reveal-hover__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),
+    rgb(0 0 0 / 1) 0%,
+    rgb(0 0 0 / 1) 40%,
+    rgb(0 0 0 / 0.75) 60%,
+    rgb(0 0 0 / 0.4) 75%,
+    rgb(0 0 0 / 0.12) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),
+    rgb(0 0 0 / 1) 0%,
+    rgb(0 0 0 / 1) 40%,
+    rgb(0 0 0 / 0.75) 60%,
+    rgb(0 0 0 / 0.4) 75%,
+    rgb(0 0 0 / 0.12) 88%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  will-change: -webkit-mask-image, mask-image;
+}
+
+.reveal-hover[data-color-locked="true"] .reveal-hover__overlay {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .reveal-hover:not([data-color-locked="true"]) .reveal-hover__overlay {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   SCROLL-SCRUBBED WORD REVEAL (mengto/skills: scroll-scrubbed-word-reveal)
+============================================================================ */
+.scroll-word {
+  --word-progress: 1;
+  display: inline-block;
+  opacity: calc(0.2 + var(--word-progress) * 0.8);
+  transform: translate3d(0, calc((1 - var(--word-progress)) * 0.12em), 0);
+  transition: opacity 80ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-word {
+    --word-progress: 1 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   CUSTOM EDITORIAL CURSOR (mengto/skills: cinematic-gsap-lenis-motion-system)
+============================================================================ */
+.editorial-cursor-dot,
+.editorial-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse), (hover: none) {
+  .editorial-cursor-dot,
+  .editorial-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   NATIVE <DIALOG> SCROLL CONTAINMENT (modern-web-guidance: dialog)
+============================================================================ */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 6, 9, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+/* Visually hidden utility keeping skip links focus-visible (modern-web-guidance: accessibility) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ============================================================================
+   SINGLE-ROW SCROLLABLE TABLIST WITH EDGE FADE (modern-web-guidance: tabs)
+============================================================================ */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.tablist-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 1.5rem;
+  --fade-size: 2rem;
+  -webkit-mask:
+    linear-gradient(black, black),
+    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+}
+
+.tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .tablist-scroll {
+    animation: tab-reveal-fade-start linear both, tab-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes tab-reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes tab-hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+.tablist-scroll > [role="tab"] {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* ============================================================================
+   ACCESSIBLE TAB INDICATOR (modern-web-guidance: tabs / WCAG 1.4.1)
+   Uses a pseudo-element border so forced-colors / High Contrast retains it
+============================================================================ */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  border-bottom: 3px solid var(--signal-pink);
+}
+
+/* Visible Keyboard Focus */
+:focus-visible {
+  outline: 2px solid var(--signal-pink-soft);
+  outline-offset: 3px;
+}
+
+/* Split-Door & Iris Transition Hardware Acceleration */
+.gpu-layer {
+  will-change: transform, opacity, clip-path;
+}
+
+/* Discipline Row Rose Sweep Backdrop */
+.discipline-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.discipline-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #111114;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.discipline-row:hover::before,
+.discipline-row[data-active="true"]::before {
+  transform: scaleY(1);
+}
+
+.discipline-row > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3D Magazine Cover Flip Entrance */
+@keyframes coverFlipIn {
+  0% {
+    opacity: 0.2;
+    transform: perspective(1000px) rotateY(-14deg) translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes tickerSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes catBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-cover-flip {
+    animation: coverFlipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-float-gentle {
+    animation: floatGentle 4.2s ease-in-out infinite;
+  }
+
+  .animate-cat-bob {
+    animation: catBob 3.4s ease-in-out infinite;
+  }
+
+  .animate-heart-float {
+    animation: heartFloat 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .ticker-track[data-paused="false"] {
+    animation: tickerSlide 26s linear infinite;
+  }
+}
+
+.ticker-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   FRAMED EDITORIAL DRAFTING SURFACES & L-BRACKETS (framed-grid-layout)
+============================================================================ */
+.bg-drafting-dark {
+  background-color: #09090b;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 13px,
+    rgba(255, 255, 255, 0.022) 13px 14px
+  );
+}
+
+.bg-drafting-paper {
+  background-color: var(--paper-warm);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 13px,
+    rgba(9, 9, 11, 0.03) 13px 14px
+  );
+}
+
+.frame-brackets-dark {
+  --brk: rgba(244, 114, 182, 0.55);
+  background-image:
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk));
+  background-position:
+    0 0, 0 0,
+    100% 0, 100% 0,
+    0 100%, 0 100%,
+    100% 100%, 100% 100%;
+  background-size:
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px;
+  background-repeat: no-repeat;
+}
+
+.frame-brackets-light {
+  --brk: rgba(9, 9, 11, 0.38);
+  background-image:
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk));
+  background-position:
+    0 0, 0 0,
+    100% 0, 100% 0,
+    0 100%, 0 100%,
+    100% 100%, 100% 100%;
+  background-size:
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px;
+  background-repeat: no-repeat;
+}
+
+/* Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c35;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e11d74;
+}
